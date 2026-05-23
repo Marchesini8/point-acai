@@ -192,27 +192,42 @@
         position: absolute;
         inset: 0;
         overflow: auto;
-        background: #fbf7fb;
+        background: #fff;
+      }
+
+      .acai-flow-panel::before {
+        content: "";
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        display: block;
+        height: 52px;
+        background: #5b0e5c;
       }
 
       .acai-flow .containerFinalizar {
         width: min(100% - 24px, 760px);
         margin: 0 auto;
-        padding-top: 14px;
+        padding-top: 0;
         padding-bottom: 96px;
       }
 
       .acai-flow-close {
+        position: fixed;
+        top: max(12px, env(safe-area-inset-top));
+        left: max(18px, env(safe-area-inset-left));
+        z-index: 5;
         display: inline-flex;
         align-items: center;
         gap: 8px;
         min-height: 38px;
-        margin: 0 0 12px;
+        margin: 0;
         padding: 9px 14px;
         border-radius: 999px;
-        background: #5b0e5c;
+        background: #8b4595;
         color: #fff;
-        font-size: 13px;
+        box-shadow: 0 8px 18px rgba(59, 26, 68, 0.22);
+        font-size: 12px;
         font-weight: 800;
         border: 0;
         cursor: pointer;
@@ -225,7 +240,7 @@
       }
 
       .acai-flow #detalhesProduto {
-        margin-top: 12px;
+        margin-top: 0;
       }
 
       .acai-flow #detalhesProduto .info1,
@@ -239,37 +254,46 @@
       }
 
       .acai-flow #detalhesProduto .info1 {
-        display: grid;
-        grid-template-columns: 116px minmax(0, 1fr);
-        gap: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
         align-items: center;
         margin-bottom: 12px;
-        padding: 14px;
+        padding: 0 14px 12px;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        text-align: center;
       }
 
       .acai-flow #detalhesProduto .info1 .fotoProduto,
       .acai-flow #detalhesProduto .info1 .fotoProduto figure {
-        width: 116px;
-        height: 116px;
+        display: flex;
+        justify-content: center;
+        width: min(100%, 340px);
+        height: auto;
         margin: 0;
       }
 
       .acai-flow #detalhesProduto .info1 .fotoProduto img {
-        width: 116px;
-        height: 116px;
-        border-radius: 8px;
-        object-fit: cover;
+        width: min(100%, 330px);
+        height: auto;
+        max-height: 330px;
+        border-radius: 0;
+        object-fit: contain;
       }
 
       .acai-flow #detalhesProduto .info1 .descricao {
         display: grid;
-        gap: 6px;
+        justify-items: center;
+        gap: 5px;
         min-width: 0;
+        width: min(100%, 420px);
       }
 
       .acai-flow #detalhesProduto .info1 h3 {
         margin: 0;
-        color: #5b0e5c;
+        color: #4d4a50;
         font-size: 22px;
         line-height: 1.18;
       }
@@ -281,7 +305,7 @@
 
       .acai-flow #detalhesProduto .info1 .preco {
         color: #077c22;
-        font-size: 21px;
+        font-size: 25px;
         font-weight: 900;
       }
 
@@ -561,6 +585,26 @@
         cursor: pointer;
       }
 
+      .pix-checkout-back {
+        position: fixed;
+        top: max(12px, env(safe-area-inset-top));
+        left: max(18px, env(safe-area-inset-left));
+        z-index: 5;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 38px;
+        padding: 9px 14px;
+        border: 0;
+        border-radius: 999px;
+        background: #8b4595;
+        color: #fff;
+        box-shadow: 0 8px 18px rgba(59, 26, 68, 0.22);
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
       .pix-checkout-header span {
         color: #077c22;
         font-size: 13px;
@@ -687,7 +731,7 @@
         border-radius: 0;
         background: #eef2f8;
         box-shadow: none;
-        padding: 42px 22px;
+        padding: 64px 22px 42px;
       }
 
       .pix-checkout-modal.checkout-full.is-open .pix-checkout-panel {
@@ -931,23 +975,25 @@
 
       @media (max-width: 620px) {
         .acai-flow .containerFinalizar {
-          width: min(100% - 18px, 760px);
+          width: 100%;
         }
 
         .acai-flow #detalhesProduto .info1 {
-          grid-template-columns: 96px minmax(0, 1fr);
-          padding: 12px;
+          padding: 0 18px 14px;
         }
 
         .acai-flow #detalhesProduto .info1 .fotoProduto,
-        .acai-flow #detalhesProduto .info1 .fotoProduto figure,
+        .acai-flow #detalhesProduto .info1 .fotoProduto figure {
+          width: min(100%, 320px);
+        }
+
         .acai-flow #detalhesProduto .info1 .fotoProduto img {
-          width: 96px;
-          height: 96px;
+          width: min(100%, 318px);
+          max-height: 318px;
         }
 
         .acai-flow #detalhesProduto .info1 h3 {
-          font-size: 19px;
+          font-size: 18px;
         }
 
         .acai-flow #detalhesProduto .info3 {
@@ -1164,6 +1210,8 @@
     const flow = document.querySelector("#acai-product-flow");
     flow.classList.add("is-open");
     flow.setAttribute("aria-hidden", "false");
+    const panel = flow.querySelector(".acai-flow-panel");
+    if (panel) panel.scrollTop = 0;
     document.body.style.overflow = "hidden";
     trackPixel("ViewContent", getPixelParams({ product, total: product.price }));
   }
@@ -1308,6 +1356,56 @@
     return lines.length ? lines.join("<br>") : "Sem complementos selecionados.";
   }
 
+  function onlyDigits(value) {
+    return String(value || "").replace(/\D/g, "");
+  }
+
+  function formatCpf(value) {
+    const digits = onlyDigits(value).slice(0, 11);
+    return digits
+      .replace(/^(\d{3})(\d)/, "$1.$2")
+      .replace(/^(\d{3})\.(\d{3})(\d)/, "$1.$2.$3")
+      .replace(/\.(\d{3})(\d)/, ".$1-$2");
+  }
+
+  function formatPhone(value) {
+    const digits = onlyDigits(value).slice(0, 11);
+    if (digits.length <= 2) return digits ? `(${digits}` : "";
+    if (digits.length <= 6) return digits.replace(/^(\d{2})(\d+)/, "($1) $2");
+    if (digits.length <= 10) return digits.replace(/^(\d{2})(\d{4})(\d+)/, "($1) $2-$3");
+    return digits.replace(/^(\d{2})(\d{5})(\d+)/, "($1) $2-$3");
+  }
+
+  function formatCep(value) {
+    return onlyDigits(value).slice(0, 8).replace(/^(\d{5})(\d)/, "$1-$2");
+  }
+
+  async function fillAddressFromCep(value) {
+    const cep = onlyDigits(value);
+    if (cep.length !== 8) return;
+
+    const form = document.querySelector("#pix-checkout-form");
+    if (!form) return;
+
+    try {
+      const response = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+      const address = await response.json();
+      if (address.erro) return;
+
+      const street = form.querySelector('[name="address"]');
+      const city = form.querySelector('[name="city"]');
+      const state = form.querySelector('[name="state"]');
+      const neighborhood = form.querySelector('[name="neighborhood"]');
+
+      if (street && address.logradouro) street.value = address.logradouro;
+      if (neighborhood && address.bairro) neighborhood.value = address.bairro;
+      if (city && address.localidade) city.value = address.localidade;
+      if (state && address.uf) state.value = address.uf;
+    } catch (error) {
+      console.warn("Nao foi possivel consultar o CEP.", error);
+    }
+  }
+
   function ensureCheckoutModal() {
     if (document.querySelector("#pix-checkout-modal")) return;
 
@@ -1318,6 +1416,9 @@
     modal.innerHTML = `
       <div class="pix-checkout-backdrop" data-close-pix-checkout></div>
       <section class="pix-checkout-panel" role="dialog" aria-modal="true" aria-labelledby="pix-checkout-title">
+        <button class="pix-checkout-back" type="button" data-back-pix-checkout>
+          <i class="fa-solid fa-chevron-left"></i> VOLTAR
+        </button>
         <button class="pix-checkout-close" type="button" data-close-pix-checkout aria-label="Fechar">x</button>
         <form id="pix-checkout-form" class="pix-checkout-form">
           <div class="checkout-layout">
@@ -1355,11 +1456,11 @@
                   </label>
                   <label class="checkout-field">
                     Telefone
-                    <input name="phone" inputmode="tel" autocomplete="tel" placeholder="(85) 9 9999-9999" required>
+                    <input name="phone" inputmode="tel" autocomplete="tel" placeholder="(85) 9 9999-9999" maxlength="15" required>
                   </label>
                   <label class="checkout-field">
                     CPF
-                    <input name="document" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" required>
+                    <input name="document" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" required>
                   </label>
                   <label class="checkout-field checkout-wide">
                     E-mail
@@ -1373,7 +1474,7 @@
                 <div class="checkout-grid">
                   <label class="checkout-field">
                     CEP
-                    <input name="zip_code" inputmode="numeric" autocomplete="postal-code" placeholder="CEP" required>
+                    <input name="zip_code" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" required>
                   </label>
                   <label class="checkout-field">
                     Nº da residência
@@ -1427,7 +1528,7 @@
                   </div>
                   <span class="checkout-check">✓</span>
                 </div>
-                <button class="pix-checkout-submit" type="submit">Pagar pedido</button>
+                <button class="pix-checkout-submit" type="button" onclick="window.acaiPayButton(event)">Pagar pedido</button>
                 <div id="pix-checkout-feedback" class="pix-checkout-feedback" role="status"></div>
                 <div id="pix-checkout-result" class="pix-checkout-result" aria-hidden="true">
                   <img id="pix-checkout-qr" alt="QR Code Pix">
@@ -1500,13 +1601,23 @@
     }
   }
 
-  async function submitCheckout(event) {
-    event.preventDefault();
-    event.stopPropagation();
+  function backToProductFlow() {
+    closeCheckout();
+    const flow = document.querySelector("#acai-product-flow");
+    if (!flow) return;
 
-    if (!selectedOrder) return;
+    flow.classList.add("is-open");
+    flow.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
 
-    const form = event.currentTarget;
+  async function submitCheckoutForm(form) {
+    if (!form || !selectedOrder) return;
+
+    if (typeof form.reportValidity === "function" && !form.reportValidity()) {
+      return;
+    }
+
     const submitButton = form.querySelector(".pix-checkout-submit");
     const feedback = document.querySelector("#pix-checkout-feedback");
     const result = document.querySelector("#pix-checkout-result");
@@ -1541,8 +1652,8 @@
           customer: {
             name: payload.name,
             email: payload.email,
-            document: payload.document,
-            phone: payload.phone,
+            document: onlyDigits(payload.document),
+            phone: onlyDigits(payload.phone),
           },
           delivery: {
             address: payload.address,
@@ -1551,7 +1662,7 @@
             neighborhood: payload.neighborhood,
             city: payload.city,
             state: payload.state,
-            zip_code: payload.zip_code,
+            zip_code: onlyDigits(payload.zip_code),
           },
         }),
       });
@@ -1591,6 +1702,25 @@
       submitButton.textContent = "Pagar pedido";
     }
   }
+
+  async function submitCheckout(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+    await submitCheckoutForm(event.currentTarget);
+  }
+
+  window.acaiPayButton = async function (event) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+    }
+
+    const form = document.querySelector("#pix-checkout-form");
+    await submitCheckoutForm(form);
+    return false;
+  };
 
   async function copyPixCode() {
     const code = document.querySelector("#pix-checkout-code")?.value || "";
@@ -1668,8 +1798,10 @@
     if (!product.price) return;
 
     event.preventDefault();
+    event.stopPropagation();
+    if (event.stopImmediatePropagation) event.stopImmediatePropagation();
     openProductFlow(product);
-  });
+  }, true);
 
   document.addEventListener("click", (event) => {
     if (event.target.closest("[data-close-acai-flow]")) {
@@ -1723,6 +1855,20 @@
       return;
     }
 
+    if (event.target.closest("[data-back-pix-checkout]")) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      backToProductFlow();
+      return;
+    }
+
+    if (event.target.closest(".pix-checkout-submit")) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      window.acaiPayButton(event);
+      return;
+    }
+
     if (event.target.matches("#pix-checkout-copy")) {
       event.preventDefault();
       event.stopImmediatePropagation();
@@ -1735,6 +1881,25 @@
 
     const counter = document.querySelector("#acai-product-flow .info2 em span");
     if (counter) counter.textContent = String(event.target.value.length);
+  });
+
+  document.addEventListener("input", (event) => {
+    if (!event.target.matches("#pix-checkout-form input")) return;
+
+    if (event.target.name === "document") {
+      event.target.value = formatCpf(event.target.value);
+      return;
+    }
+
+    if (event.target.name === "phone") {
+      event.target.value = formatPhone(event.target.value);
+      return;
+    }
+
+    if (event.target.name === "zip_code") {
+      event.target.value = formatCep(event.target.value);
+      fillAddressFromCep(event.target.value);
+    }
   });
 
   document.addEventListener("change", (event) => {
